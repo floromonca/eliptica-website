@@ -315,7 +315,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                        </div>
+              </div>
             </div>
           </div>
 
@@ -529,64 +529,143 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reportes */}
-      <section id="reportes" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 py-28 max-md:px-5 max-md:py-20">
-        <div className="mx-auto grid max-w-[1280px] gap-12 rounded-[32px] bg-[#26414C] p-12 lg:grid-cols-[0.9fr_1.1fr] max-md:p-6 shadow-xl relative overflow-hidden">
+      {/* Reportes y Trazabilidad */}
+      <section id="reportes" className="relative z-10 scroll-mt-24 overflow-hidden border-y border-slate-100 bg-[#F8FAFC] px-8 py-24 max-md:px-5 max-md:py-16">
 
-          {/* Sutil destello de fondo para dar profundidad estilo SaaS */}
-          <div className="absolute top-0 right-0 h-[300px] w-[300px] rounded-full bg-[#39A2BB]/10 blur-[120px] pointer-events-none" />
+        {/* Luces ambientales sutiles en el fondo general */}
+        <div className="pointer-events-none absolute left-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#39A2BB]/5 blur-[140px]" />
 
-          {/* Columna Izquierda: Mensaje Central */}
-          <div className="flex flex-col justify-center">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+
+          {/* Columna Izquierda: Mockup Visual de la App */}
+          <div className="relative rounded-[32px] bg-[#26414C] p-3 shadow-2xl transition-all duration-500 hover:scale-[1.01]">
+            {/* Destellos internos del marco oscuro */}
+            <div className="pointer-events-none absolute -left-4 -top-4 h-40 w-40 rounded-full bg-[#39A2BB]/20 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-4 -right-4 h-40 w-40 rounded-full bg-[#E7BA49]/15 blur-2xl" />
+
+            <div className="relative overflow-hidden rounded-[24px] bg-white text-[#26414C]">
+
+              {/* Barra de Ventana estilo Sistema Operativo / SaaS */}
+              <div className="flex items-center justify-between border-b border-slate-100 bg-[#F8FAFC] px-6 py-4">
+                <div className="flex gap-2">
+                  <span className="h-3 w-3 rounded-full bg-slate-200" />
+                  <span className="h-3 w-3 rounded-full bg-slate-200" />
+                  <span className="h-3 w-3 rounded-full bg-slate-200" />
+                </div>
+                <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-3 py-1 text-xs font-black tracking-wide text-emerald-700 shadow-sm flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Reporte Cerrado
+                </span>
+              </div>
+
+              {/* Contenido del Reporte */}
+              <div className="p-6 max-md:p-4">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[#39A2BB]">
+                    Servicio documentado
+                  </p>
+                  <h3 className="mt-1 text-2xl font-black tracking-[-0.02em] text-[#26414C]">
+                    Evidencia Técnica de Servicio
+                  </h3>
+                </div>
+
+                {/* Bloques de fotos (Antes / Durante / Después) */}
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  {[
+                    ["Antes", "Condición inicial"],
+                    ["Durante", "Intervención"],
+                    ["Después", "Validación final"],
+                  ].map(([label, detail]) => (
+                    <div key={label} className="rounded-xl border border-slate-100 bg-white p-3 shadow-sm transition hover:border-[#39A2BB]/30">
+                      <div className="flex h-24 items-center justify-center rounded-lg bg-slate-900 relative group overflow-hidden">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#39A2BB]">
+                          <ReportIcon />
+                        </div>
+                        <span className="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-black/40 text-white/90 px-1.5 py-0.5 rounded uppercase tracking-wider">
+                          foto
+                        </span>
+                      </div>
+                      <p className="mt-3 text-sm font-black text-[#26414C]">{label}</p>
+                      <p className="text-[11px] font-semibold text-slate-400">{detail}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Fila de Estado y Recomendaciones */}
+                <div className="mt-5 grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
+                  <div className="rounded-xl bg-[#39A2BB]/8 p-4 border border-[#39A2BB]/10">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#307787]">
+                      Estado Final
+                    </p>
+                    <p className="mt-2 text-xl font-black text-[#26414C]">
+                      Operativo
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                      Sistema validado para continuidad.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-100 bg-[#F8FAFC] p-4">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#307787]">
+                      Recomendación
+                    </p>
+                    <p className="mt-2 text-xs font-semibold leading-relaxed text-slate-600">
+                      Mantener revisión periódica, conservar histórico de eventos y programar seguimiento preventivo.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Badges de Proceso */}
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                  {["Paso 1: Registrado", "Paso 2: Validado", "Paso 3: Entregado"].map((item, idx) => (
+                    <span
+                      key={item}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold ${idx === 2
+                        ? "bg-[#39A2BB] text-white"
+                        : "bg-slate-100 text-slate-600"
+                        }`}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* Columna Derecha: Mensaje y Lista de Beneficios */}
+          <div>
             <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
               Reportes y trazabilidad
             </p>
-            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
-              Cada servicio debe dejar evidencia, historial y recomendaciones.
+
+            <h2 className="mt-4 max-w-[560px] text-[40px] font-black leading-[1.15] tracking-[-0.03em] text-[#26414C] max-md:text-3xl">
+              Que cada servicio deje evidencia, historial y cierre técnico.
             </h2>
-            <p className="mt-6 text-base leading-[1.75] text-slate-300">
-              Documentar el trabajo técnico ayuda a cobrar mejor, responder ante
-              auditorías, justificar repuestos, hacer seguimiento y tomar mejores
-              decisiones de mantenimiento.
+
+            <p className="mt-5 max-w-[540px] text-base leading-[1.7] text-slate-600">
+              El valor no está solo en atender una falla o solicitud. Está en documentar con precisión qué se encontró, qué solución se aplicó y qué acciones preventivas deben tomarse a futuro.
             </p>
-          </div>
 
-          {/* Columna Derecha: Tarjeta Simulando la App/Dashboard de Reportes */}
-          <div className="rounded-[24px] bg-white p-8 text-[#26414C] shadow-lg border border-slate-200/50">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <p className="text-sm font-black uppercase tracking-[0.22em] text-[#26414C]">
-                Ejemplo de reporte técnico
-              </p>
-              <span className="inline-flex items-center rounded-md bg-[#39A2BB]/10 px-2 py-1 text-xs font-medium text-[#39A2BB]">
-                Live Preview
-              </span>
-            </div>
-
-            <div className="mt-6 grid gap-3">
+            {/* Lista Optimizada (Reemplaza las tarjetas repetitivas) */}
+            <div className="mt-8 space-y-4 max-w-[520px]">
               {[
-                { label: "Cliente", value: "Empresa / edificio / sede", type: "text" },
-                { label: "Sistema", value: "Control de acceso, CCTV, redes o incendio", type: "text" },
-                { label: "Actividad", value: "Preventivo, correctivo o asistencia técnica", type: "text" },
-                { label: "Evidencia", value: "Fotos antes / después y observaciones", type: "text" },
-                { label: "Estado final", value: "Operativo", type: "badge-success" },
-                { label: "Recomendación", value: "Acción sugerida para mejorar continuidad", type: "text" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="grid gap-2 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-[140px_1fr] border border-slate-100/80 items-center"
-                >
-                  <p className="text-sm font-bold text-[#26414C]">{item.label}</p>
-
-                  {item.type === "badge-success" ? (
-                    <div>
-                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-                        {item.value}
-                      </span>
-                      <span className="text-xs text-slate-400 ml-2">/ requiere repuesto</span>
-                    </div>
-                  ) : (
-                    <p className="text-sm text-slate-600 font-medium">{item.value}</p>
-                  )}
+                ["Evidencia visual inmediata", "Fotografías claras del estado antes, durante y después del servicio."],
+                ["Cierre técnico estructurado", "Reporte formal del estado final del sistema y observaciones clave."],
+                ["Historial de mantenimiento", "Trazabilidad completa acumulada útil para auditorías e inspecciones."],
+                ["Recomendaciones de mejora", "Sugerencias proactivas para prevenir fallas y presupuestar repuestos."],
+              ].map(([title, detail]) => (
+                <div key={title} className="flex gap-4 items-start p-2 rounded-xl transition hover:bg-white/60">
+                  <span className="flex h-6 w-6 mt-0.5 items-center justify-center rounded-full bg-[#39A2BB]/10 text-[#39A2BB] flex-none">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 className="text-base font-black text-[#26414C]">{title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-500">{detail}</p>
+                  </div>
                 </div>
               ))}
             </div>
