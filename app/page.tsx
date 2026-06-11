@@ -47,7 +47,7 @@ const maintenanceItems = [
   "Visitas programadas de mantenimiento preventivo.",
   "Atención de fallas y soporte correctivo.",
   "Diagnóstico técnico y recomendaciones de mejora.",
-  "Suministro de repuestos y materiales bajo cotización.",
+  "Gestión de repuestos y materiales según diagnóstico técnico.",
   "Reportes con evidencia fotográfica antes y después.",
   "Historial técnico por cliente, sede o sistema.",
 ];
@@ -160,28 +160,28 @@ export default function Home() {
         </div>
 
         {/* Contenedor de contenido */}
-        <div className="relative mx-auto grid min-h-[760px] max-w-[1280px] items-center gap-12 px-8 py-20 lg:grid-cols-[1.1fr_0.9fr] max-md:px-5 max-md:py-16">
+        <div className="relative mx-auto grid min-h-[600px] max-w-[1280px] items-center gap-12 px-8 py-10 lg:grid-cols-[1.1fr_0.9fr] max-md:px-5 max-md:py-16">
 
           {/* Lado Izquierdo: Textos y Acciones */}
           <div className="flex flex-col justify-center">
             <div>
-              <p className="mb-6 inline-flex rounded-full border border-[#39A2BB]/30 bg-[#39A2BB]/8 px-4 py-2 text-xs font-bold tracking-wide text-[#307787]">
+              <p className="mb-5 inline-flex rounded-full border border-[#39A2BB]/30 bg-[#39A2BB]/8 px-4 py-2 text-xs font-bold tracking-wide text-[#307787]">
                 Disponibilidad, Trazabilidad y Continuidad
               </p>
             </div>
 
-            <h1 className="max-w-[640px] text-[56px] font-black leading-[1.08] tracking-[-0.04em] text-[#26414C] max-lg:text-5xl max-md:text-4xl">
+            <h1 className="max-w-[640px] text-[46px] font-black leading-[1.08] tracking-[-0.04em] text-[#26414C] max-lg:text-5xl max-md:text-4xl">
               Mantenimiento e integración de sistemas tecnológicos para empresas en Colombia.
             </h1>
 
-            <p className="mt-6 max-w-[560px] text-lg leading-[1.75] text-slate-600 max-md:text-base">
+            <p className="mt-5 max-w-[560px] text-lg leading-[1.75] text-slate-600 max-md:text-base">
               Ayudamos a empresas, edificios e infraestructura crítica a mantener
               operativos sus sistemas de control de acceso, CCTV, redes, soporte TI y
               detección de incendios, con atención preventiva, correctiva y reportes
               técnicos claros.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#contacto"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#39A2BB] px-7 text-sm font-bold text-white shadow-sm transition hover:bg-[#307787]"
@@ -197,50 +197,85 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Lado Derecho: Tarjeta Flotante */}
+          {/* Lado Derecho: Visual técnico corporativo */}
           <div className="relative flex items-center justify-center lg:justify-end lg:py-6">
-            <div className="w-full max-w-[460px] rounded-[32px] bg-[#315564] p-4 shadow-2xl">
-              <div className="rounded-[24px] bg-white p-8 max-md:p-6">
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#D74C4F]">
-                    Operación técnica
-                  </p>
-                  <h2 className="mt-3 text-[28px] font-black leading-[1.18] tracking-[-0.03em] text-[#26414C]">
-                    Servicio documentado, trazable y orientado a continuidad.
-                  </h2>
+            <div className="relative w-full max-w-[380px] rounded-[28px] bg-[#315564] p-3 shadow-2xl">
+              {/* Detalles decorativos sutiles */}
+              <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#39A2BB]/25 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-[#E7BA49]/15 blur-3xl" />
+
+              <div className="relative rounded-[22px] bg-white p-5 max-md:p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#D74C4F]">
+                      Operación técnica
+                    </p>
+
+                    <h2 className="mt-3 text-[21px] font-black leading-[1.16] tracking-[-0.03em] text-[#26414C] max-md:text-2xl">
+                      Visibilidad sobre mantenimiento, soporte y continuidad.
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-[1.6] text-slate-600">
+                      Seguimiento de actividades, evidencias y estado de los sistemas atendidos.
+                    </p>
+                  </div>
                 </div>
 
-                <p className="mt-4 text-sm leading-[1.6] text-slate-600">
-                  Coordinación de actividades, evidencias, observaciones y reportes para
-                  que cada cliente tenga control sobre sus sistemas.
-                </p>
-
-                <div className="mt-6 space-y-2.5">
+                {/* Métricas visuales */}
+                <div className="mt-4 grid grid-cols-3 gap-2">
                   {[
-                    ["Preventivo", "Visitas programadas y seguimiento técnico"],
-                    ["Correctivo", "Atención de fallas y diagnóstico en sitio"],
-                    ["Evidencia", "Registro fotográfico y observaciones"],
-                    ["Reporte", "Estado final y recomendaciones"],
-                  ].map(([title, description]) => (
+                    ["Preventivo", "Programado"],
+                    ["Correctivo", "En atención"],
+                    ["Reportes", "Documentados"],
+                  ].map(([title, value]) => (
                     <div
                       key={title}
-                      className="flex items-center gap-4 rounded-xl bg-[#F8FAFC] px-4 py-3.5"
+                      className="rounded-xl border border-slate-100 bg-[#F8FAFC] px-2 py-2.5 text-center"
                     >
-                      <span className="h-2.5 w-2.5 flex-none rounded-full bg-[#39A2BB]" />
-                      <div>
-                        <p className="text-xs font-black text-[#26414C]">{title}</p>
-                        <p className="text-xs text-slate-500">{description}</p>
-                      </div>
+                      <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">
+                        {title}
+                      </p>
+                      <p className="mt-2 text-xs font-black text-[#26414C]">{value}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-6 rounded-xl border border-[#39A2BB]/20 bg-[#39A2BB]/5 p-4">
-                  <p className="text-xs font-medium leading-relaxed text-[#26414C]">
-                    <span className="font-bold">Diferencial:</span> reportes técnicos claros para mantenimiento, auditoría y toma de decisiones.
-                  </p>
+                {/* Estado operativo */}
+                <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+                    <p className="text-sm font-black text-[#26414C]">Estado operativo</p>
+                    <span className="rounded-full bg-[#39A2BB]/10 px-3 py-1 text-[11px] font-bold text-[#307787]">
+                      Seguimiento
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 px-3 py-3">
+                    {[
+                      ["Control de acceso", "Operativo", "bg-emerald-50 text-emerald-700"],
+                      ["CCTV", "Programado", "bg-[#E7BA49]/15 text-[#8A6A16]"],
+                      ["Redes y conectividad", "Diagnóstico", "bg-[#39A2BB]/10 text-[#307787]"],
+                      ["Sistema contra incendio", "Seguimiento", "bg-slate-100 text-slate-600"],
+                    ].map(([system, status, badgeClass]) => (
+                      <div
+                        key={system}
+                        className="flex items-center justify-between gap-4 rounded-xl bg-[#F8FAFC] px-3 py-2.5"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="h-2.5 w-2.5 flex-none rounded-full bg-[#39A2BB]" />
+                          <p className="truncate text-sm font-semibold text-[#26414C]">
+                            {system}
+                          </p>
+                        </div>
+
+                        <span className={`flex-none rounded-full px-3 py-1 text-[11px] font-bold ${badgeClass}`}>
+                          {status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+
+                        </div>
             </div>
           </div>
 
@@ -351,11 +386,10 @@ export default function Home() {
               Mantenimiento para empresas
             </p>
             <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
-              Planes preventivos y correctivos para reducir fallas y mejorar continuidad.
+              Mantenimiento técnico para reducir fallas y proteger la continuidad operativa.
             </h2>
             <p className="mt-6 text-lg leading-[1.75] text-slate-300">
-              Un contrato de mantenimiento no solo debe resolver fallas: debe prevenirlas,
-              documentarlas y darle trazabilidad al cliente.
+              Un buen contrato de mantenimiento no se limita a atender emergencias. Debe prevenir fallas, documentar cada intervención y entregar información útil para tomar mejores decisiones técnicas.
             </p>
           </div>
 
