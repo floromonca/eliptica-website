@@ -341,7 +341,7 @@ export default function Home() {
       </section>
 
       {/* Sección de Servicios */}
-      <section id="servicios" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="servicios" className="relative z-10 scroll-mt-36 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
         <div className="mx-auto max-w-[1280px]">
 
           {/* Cabecera de la Sección */}
@@ -417,12 +417,14 @@ export default function Home() {
         </div>
       </section>
       {/* Mantenimiento */}
-      <section id="mantenimiento" className="relative z-10 scroll-mt-24 overflow-hidden bg-[#26414C] px-8 py-24 text-white max-md:px-5 max-md:py-16">
+      <section id="mantenimiento" className="relative z-10 scroll-mt-36 overflow-hidden bg-[#26414C] px-8 py-32 text-white max-md:px-5 max-md:py-20">
         <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[#39A2BB]/15 blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-[#E7BA49]/10 blur-[120px]" />
 
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
+        <div className="relative mx-auto grid max-w-[1280px] items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+
+          {/* Columna Izquierda: Mensajes */}
+          <div className="lg:sticky lg:top-28">
             <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
               Mantenimiento para empresas
             </p>
@@ -435,7 +437,7 @@ export default function Home() {
               Para empresas que necesitan continuidad, control técnico y respuesta documentada.
             </p>
 
-            <div className="mt-8 max-w-[500px] rounded-2xl border border-white/10 bg-white/8 p-5">
+            <div className="mt-8 max-w-[500px] rounded-2xl border border-white/10 bg-white/5 p-5">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-[#39A2BB]">
                 Objetivo
               </p>
@@ -445,8 +447,10 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-[32px] bg-[#315564] p-4 shadow-2xl">
+          {/* Columna Derecha: Tarjeta de Módulos */}
+          <div className="w-full rounded-[32px] bg-[#315564] p-4 shadow-2xl">
             <div className="rounded-[24px] bg-white p-6 text-[#26414C] max-md:p-5">
+
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
                   { icon: <PreventiveIcon />, title: "Preventivo", detail: "Revisiones programadas para anticipar fallas y mantener los sistemas operativos." },
@@ -456,72 +460,99 @@ export default function Home() {
                 ].map(({ icon, title, detail }) => (
                   <div
                     key={title}
-                    className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5"
+                    className="rounded-2xl border border-slate-100 bg-[#F8FAFC] p-4 flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#39A2BB]/10 text-[#39A2BB]">
+                    <div>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#39A2BB]/10 text-[#39A2BB]">
                         {icon}
                       </span>
+                      <h3 className="mt-4 text-lg font-black text-[#26414C] leading-none">
+                        {title}
+                      </h3>
+                      <p className="mt-2 text-xs font-semibold leading-relaxed text-slate-500">
+                        {detail}
+                      </p>
                     </div>
-
-                    <h3 className="mt-5 text-xl font-black text-[#26414C]">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-sm font-medium text-slate-500">
-                      {detail}
-                    </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-[#39A2BB]/25 bg-[#39A2BB]/10 p-5">
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-[#307787]">
+              <div className="mt-5 rounded-2xl border border-[#39A2BB]/20 bg-[#39A2BB]/5 p-4">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#307787]">
                   Flujo de atención
                 </p>
 
-                <div className="mt-4 grid gap-3 text-center text-sm font-black text-[#26414C] sm:grid-cols-4">
+                <div className="mt-3 grid gap-2 text-center text-xs font-black text-[#26414C] grid-cols-2 sm:grid-cols-4">
                   {["Detectar", "Atender", "Documentar", "Recomendar"].map((step) => (
-                    <div key={step} className="rounded-xl bg-white px-3 py-3 shadow-sm">
+                    <div key={step} className="rounded-xl bg-white px-1 py-2.5 shadow-sm border border-slate-100/60">
                       {step}
                     </div>
                   ))}
                 </div>
               </div>
+
             </div>
           </div>
+
         </div>
       </section>
 
       {/* Experiencia */}
-      <section id="experiencia" className="relative z-10 scroll-mt-24 bg-white px-8 py-28 max-md:px-5 max-md:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section id="experiencia" className="relative z-10 scroll-mt-36 bg-white px-8 py-24 max-md:px-5 max-md:py-16">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-16 lg:grid-cols-[0.85fr_1.15fr]">
 
-          {/* Cabecera de la Sección */}
-          <div className="max-w-[760px]">
+          {/* Columna Izquierda: Mensaje Principal */}
+          <div>
             <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
               Por qué Elíptica
             </p>
-            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-[#26414C] max-md:text-3xl">
+
+            <h2 className="mt-4 max-w-[560px] text-[40px] font-black leading-[1.15] tracking-[-0.03em] text-[#26414C] max-md:text-3xl">
               Experiencia técnica aplicada a operación real.
             </h2>
+
+            <p className="mt-5 max-w-[520px] text-base leading-[1.75] text-slate-600">
+              Conocimiento práctico en infraestructura tecnológica, soporte técnico y mantenimiento de sistemas que necesitan continuidad.
+            </p>
           </div>
 
-          {/* Cuadrícula de Razones (Reasons) */}
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {reasons.map((reason) => (
+          {/* Columna Derecha: Tarjetas de Beneficios */}
+          <div className="grid gap-4 grid-cols-1 sm:grid-cols-3 lg:grid-cols-1">
+            {[
+              {
+                icon: <DiagnosticIcon />,
+                title: "Infraestructura crítica",
+                description: "Redes, telecomunicaciones, sistemas técnicos y operación empresarial.",
+              },
+              {
+                icon: <CorrectiveIcon />,
+                title: "Atención en campo",
+                description: "Soporte preventivo, correctivo y diagnóstico según la necesidad del cliente.",
+              },
+              {
+                icon: <ReportIcon />,
+                title: "Trabajo documentado",
+                description: "Evidencia, observaciones, recomendaciones y cierre técnico claro.",
+              },
+            ].map(({ icon, title, description }) => (
               <article
-                key={reason.title}
-                className="flex flex-col min-h-[220px] rounded-[24px] border border-slate-200/70 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#39A2BB]/30 hover:shadow-md"
+                key={title}
+                className="group flex flex-col sm:flex-row lg:flex-row items-start gap-5 rounded-[24px] border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#39A2BB]/30 hover:shadow-md"
               >
-                {/* Título */}
-                <h3 className="text-[22px] font-black leading-[1.25] text-[#26414C]">
-                  {reason.title}
-                </h3>
+                {/* Contenedor del Icono */}
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#39A2BB]/10 text-[#39A2BB] transition-colors duration-300 group-hover:bg-[#39A2BB] group-hover:text-white">
+                  {icon}
+                </span>
 
-                {/* Descripción */}
-                <p className="mt-4 text-base leading-[1.75] text-slate-600">
-                  {reason.description}
-                </p>
+                {/* Textos */}
+                <div className="flex-1">
+                  <h3 className="text-lg font-black leading-snug text-[#26414C]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                    {description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
@@ -530,7 +561,7 @@ export default function Home() {
       </section>
 
       {/* Reportes y Trazabilidad */}
-      <section id="reportes" className="relative z-10 scroll-mt-24 overflow-hidden border-y border-slate-100 bg-[#F8FAFC] px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="reportes" className="relative z-10 scroll-mt-36 overflow-hidden border-y border-slate-100 bg-[#F8FAFC] px-8 py-24 max-md:px-5 max-md:py-16">
 
         {/* Luces ambientales sutiles en el fondo general */}
         <div className="pointer-events-none absolute left-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#39A2BB]/5 blur-[140px]" />
@@ -675,7 +706,7 @@ export default function Home() {
       </section>
 
       {/* Contacto */}
-      <section id="contacto" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
+      <section id="contacto" className="relative z-10 scroll-mt-36 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
         <div className="mx-auto max-w-[1040px] rounded-[32px] bg-[#39A2BB] p-12 text-center text-white shadow-xl max-md:p-8 relative overflow-hidden">
 
           {/* Efecto de luz interno sutil para el CTA */}
