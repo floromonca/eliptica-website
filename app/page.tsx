@@ -1,65 +1,520 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
+const services = [
+  {
+    number: "01",
+    title: "Control de acceso",
+    description: "Mantenimiento, diagnóstico e integración de sistemas de acceso para empresas, edificios e infraestructura crítica.",
+  },
+  {
+    number: "02",
+    title: "CCTV y seguridad electrónica",
+    description: "Soporte para cámaras, grabadores, monitoreo local, cableado y componentes de seguridad electrónica.",
+  },
+  {
+    number: "03",
+    title: "Detección y extinción de incendios",
+    description: "Mantenimiento de sistemas de detección, aviso, extinción, agente limpio, agua nebulizada y control de inundaciones.",
+  },
+  {
+    number: "04",
+    title: "Redes y telecomunicaciones",
+    description: "Cableado estructurado, fibra óptica, racks, puntos de red, equipos de comunicación e infraestructura tecnológica.",
+  },
+  {
+    number: "05",
+    title: "Soporte TI empresarial",
+    description: "Atención remota y en sitio para usuarios, equipos, conectividad, redes y sistemas de operación diaria.",
+  },
+  {
+    number: "06",
+    title: "Mantenimiento preventivo y correctivo",
+    description: "Planes de mantenimiento, atención de fallas, asistencia técnica, reportes y recomendaciones de mejora.",
+  },
+];
+
+const credibility = [
+  "Infraestructura tecnológica",
+  "Seguridad electrónica",
+  "Telecomunicaciones",
+  "Soporte empresarial",
+];
+
+const maintenanceItems = [
+  "Visitas programadas de mantenimiento preventivo.",
+  "Atención de fallas y soporte correctivo.",
+  "Diagnóstico técnico y recomendaciones de mejora.",
+  "Suministro de repuestos y materiales bajo cotización.",
+  "Reportes con evidencia fotográfica antes y después.",
+  "Historial técnico por cliente, sede o sistema.",
+];
+
+const reasons = [
+  {
+    title: "Experiencia técnica real",
+    description: "Conocimiento en telecomunicaciones, redes, soporte técnico y mantenimiento de sistemas críticos.",
+  },
+  {
+    title: "Operación flexible",
+    description: "Atención preventiva, correctiva y soporte en sitio según la necesidad de cada cliente.",
+  },
+  {
+    title: "Reportes claros",
+    description: "Evidencia fotográfica, observaciones, recomendaciones y estado final del servicio.",
+  },
+];
+
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B] scroll-smooth">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-[84px] max-w-[1280px] items-center justify-between px-8 max-md:h-[72px] max-md:px-5">
+          <a href="#" className="flex items-center">
+            {/* Removido el fill para evitar conflictos de posicionamiento */}
+            <Image
+              src="/logo-eliptica.png"
+              alt="Elíptica Networks S.A.S."
+              width={160}
+              height={44}
+              className="h-11 w-auto max-md:h-9 object-contain"
+              priority
+            />
+          </a>
+
+          <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-700 md:flex">
+            <a href="#servicios" className="transition hover:text-[#39A2BB]">Servicios</a>
+            <a href="#mantenimiento" className="transition hover:text-[#39A2BB]">Mantenimiento</a>
+            <a href="#experiencia" className="transition hover:text-[#39A2BB]">Experiencia</a>
+            <a href="#reportes" className="transition hover:text-[#39A2BB]">Reportes</a>
+            <a href="#contacto" className="transition hover:text-[#39A2BB]">Contacto</a>
+          </nav>
+
+          <div className="flex items-center gap-4">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#contacto"
+              className="hidden h-11 items-center rounded-full bg-[#26414C] px-5 text-sm font-bold text-white transition hover:bg-[#307787] md:inline-flex"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Solicitar diagnóstico
+            </a>
+
+            {/* Botón menú móvil */}
+            <button
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 md:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Abrir menú"
+            >
+              <span className="text-xl">☰</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Menú Desplegable Móvil */}
+        {mobileMenuOpen && (
+          <div className="border-b border-slate-200 bg-white px-5 py-4 md:hidden">
+            <nav className="flex flex-col gap-4 text-sm font-semibold text-slate-700">
+              <a href="#servicios" onClick={() => setMobileMenuOpen(false)}>Servicios</a>
+              <a href="#mantenimiento" onClick={() => setMobileMenuOpen(false)}>Mantenimiento</a>
+              <a href="#experiencia" onClick={() => setMobileMenuOpen(false)}>Experiencia</a>
+              <a href="#reportes" onClick={() => setMobileMenuOpen(false)}>Reportes</a>
+              <a href="#contacto" onClick={() => setMobileMenuOpen(false)}>Contacto</a>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative isolate overflow-hidden bg-white border-b border-slate-100">
+        {/* Capa de fondo dividido exacta alineada al Grid */}
+        <div className="absolute inset-0 -z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] pointer-events-none">
+          <div className="bg-white" />
+          <div className="relative hidden bg-[#26414C] lg:block">
+            {/* Gradientes e iluminación dentro de su contenedor real */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(57,162,187,0.35),transparent_32%),radial-gradient(circle_at_35%_80%,rgba(231,186,73,0.18),transparent_28%)]" />
+          </div>
+        </div>
+
+        {/* Contenedor de contenido */}
+        <div className="relative mx-auto grid min-h-[760px] max-w-[1280px] items-center gap-12 px-8 py-20 lg:grid-cols-[1.1fr_0.9fr] max-md:px-5 max-md:py-16">
+
+          {/* Lado Izquierdo: Textos y Acciones */}
+          <div className="flex flex-col justify-center">
+            <div>
+              <p className="mb-6 inline-flex rounded-full border border-[#39A2BB]/30 bg-[#39A2BB]/8 px-4 py-2 text-xs font-bold tracking-wide text-[#307787]">
+                Disponibilidad, Trazabilidad y Continuidad
+              </p>
+            </div>
+
+            <h1 className="max-w-[640px] text-[56px] font-black leading-[1.08] tracking-[-0.04em] text-[#26414C] max-lg:text-5xl max-md:text-4xl">
+              Mantenimiento e integración de sistemas tecnológicos para empresas en Colombia.
+            </h1>
+
+            <p className="mt-6 max-w-[560px] text-lg leading-[1.75] text-slate-600 max-md:text-base">
+              Ayudamos a empresas, edificios e infraestructura crítica a mantener
+              operativos sus sistemas de control de acceso, CCTV, redes, soporte TI y
+              detección de incendios, con atención preventiva, correctiva y reportes
+              técnicos claros.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a
+                href="#contacto"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#39A2BB] px-7 text-sm font-bold text-white shadow-sm transition hover:bg-[#307787]"
+              >
+                Solicitar diagnóstico
+              </a>
+              <a
+                href="#servicios"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-7 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#39A2BB] hover:text-[#39A2BB]"
+              >
+                Ver servicios
+              </a>
+            </div>
+          </div>
+
+          {/* Lado Derecho: Tarjeta Flotante */}
+          <div className="relative flex items-center justify-center lg:justify-end lg:py-6">
+            <div className="w-full max-w-[460px] rounded-[32px] bg-[#315564] p-4 shadow-2xl">
+              <div className="rounded-[24px] bg-white p-8 max-md:p-6">
+                <div>
+                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#D74C4F]">
+                    Operación técnica
+                  </p>
+                  <h2 className="mt-3 text-[28px] font-black leading-[1.18] tracking-[-0.03em] text-[#26414C]">
+                    Servicio documentado, trazable y orientado a continuidad.
+                  </h2>
+                </div>
+
+                <p className="mt-4 text-sm leading-[1.6] text-slate-600">
+                  Coordinación de actividades, evidencias, observaciones y reportes para
+                  que cada cliente tenga control sobre sus sistemas.
+                </p>
+
+                <div className="mt-6 space-y-2.5">
+                  {[
+                    ["Preventivo", "Visitas programadas y seguimiento técnico"],
+                    ["Correctivo", "Atención de fallas y diagnóstico en sitio"],
+                    ["Evidencia", "Registro fotográfico y observaciones"],
+                    ["Reporte", "Estado final y recomendaciones"],
+                  ].map(([title, description]) => (
+                    <div
+                      key={title}
+                      className="flex items-center gap-4 rounded-xl bg-[#F8FAFC] px-4 py-3.5"
+                    >
+                      <span className="h-2.5 w-2.5 flex-none rounded-full bg-[#39A2BB]" />
+                      <div>
+                        <p className="text-xs font-black text-[#26414C]">{title}</p>
+                        <p className="text-xs text-slate-500">{description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 rounded-xl border border-[#39A2BB]/20 bg-[#39A2BB]/5 p-4">
+                  <p className="text-xs font-medium leading-relaxed text-[#26414C]">
+                    <span className="font-bold">Diferencial:</span> reportes técnicos claros para mantenimiento, auditoría y toma de decisiones.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      {/* Grid Credibilidad */}
+      <section className="relative z-20 -mt-px border-y border-slate-200 bg-white px-8 py-10 max-md:px-5">
+        <div className="mx-auto grid max-w-[1280px] gap-4 sm:grid-cols-2 md:grid-cols-4">
+          {[
+            "Infraestructura tecnológica",
+            "Seguridad electrónica",
+            "Telecomunicaciones",
+            "Soporte empresarial"
+          ].map((item) => (
+            <div
+              key={item}
+              className="flex h-14 items-center justify-center rounded-2xl bg-[#F8FAFC] px-5 text-center border border-slate-100"
+            >
+              <p className="text-[14px] font-bold text-[#26414C]">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Sección de Servicios */}
+      <section id="servicios" className="relative z-10 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
+        <div className="mx-auto max-w-[1280px]">
+
+          {/* Cabecera de la Sección */}
+          <div className="max-w-[760px]">
+            <p className="text-[12px] font-black uppercase tracking-[0.24em] text-[#39A2BB]">
+              Qué hacemos
+            </p>
+            <h2 className="mt-4 text-[40px] font-black leading-[1.15] tracking-[-0.03em] text-[#26414C] max-md:text-3xl">
+              Servicios técnicos para mantener operativa tu infraestructura.
+            </h2>
+            <p className="mt-4 text-base leading-[1.7] text-slate-600">
+              Elíptica se enfoca en servicios técnicos que requieren continuidad,
+              documentación y respuesta oportuna.
+            </p>
+          </div>
+
+          {/* Cuadrícula de Tarjetas Blancas */}
+          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                number: "01",
+                title: "Control de acceso",
+                description: "Mantenimiento, diagnóstico e integración de sistemas de acceso para empresas, edificios e infraestructura crítica."
+              },
+              {
+                number: "02",
+                title: "CCTV y seguridad electrónica",
+                description: "Soporte para cámaras, grabadores, monitoreo local, cableado y componentes de seguridad electrónica."
+              },
+              {
+                number: "03",
+                title: "Detección y extinción de incendios",
+                description: "Mantenimiento de sistemas de detección, aviso, extinción, agente limpio, agua nebulizada y control de inundaciones."
+              },
+              {
+                number: "04",
+                title: "Redes y telecomunicaciones",
+                description: "Cableado estructurado, fibra óptica, racks, puntos de red, equipos de comunicación e infraestructura tecnológica."
+              },
+              {
+                number: "05",
+                title: "Soporte TI empresarial",
+                description: "Atención remota y en sitio para usuarios, equipos, conectividad, redes y sistemas de operación diaria."
+              },
+              {
+                number: "06",
+                title: "Mantenimiento preventivo y correctivo",
+                description: "Planes de mantenimiento, atención de fallas, asistencia técnica, reportes y recomendaciones de mejora."
+              }
+            ].map((service) => (
+              <article
+                key={service.number}
+                className="flex flex-col min-h-[240px] rounded-[24px] border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#39A2BB]/40 hover:shadow-md"
+              >
+                {/* Número indicador */}
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#39A2BB]/10 text-xs font-black text-[#39A2BB]">
+                  {service.number}
+                </div>
+
+                {/* Título del Servicio */}
+                <h3 className="mt-6 text-xl font-black leading-[1.3] text-[#26414C]">
+                  {service.title}
+                </h3>
+
+                {/* Descripción */}
+                <p className="mt-3 text-sm leading-[1.6] text-slate-600">
+                  {service.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+        </div>
+      </section>
+      {/* Mantenimiento */}
+      <section id="mantenimiento" className="relative z-10 bg-[#26414C] px-8 py-28 text-white max-md:px-5 max-md:py-20">
+        <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-2 items-center">
+
+          {/* Columna Izquierda: Textos */}
+          <div>
+            <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
+              Mantenimiento para empresas
+            </p>
+            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
+              Planes preventivos y correctivos para reducir fallas y mejorar continuidad.
+            </h2>
+            <p className="mt-6 text-lg leading-[1.75] text-slate-300">
+              Un contrato de mantenimiento no solo debe resolver fallas: debe prevenirlas,
+              documentarlas y darle trazabilidad al cliente.
+            </p>
+          </div>
+
+          {/* Columna Derecha: Tarjeta con tu lista actual */}
+          <div className="rounded-[28px] bg-[#315564] p-4 shadow-xl">
+            <div className="rounded-[22px] bg-white p-8 max-md:p-6">
+              <ul className="space-y-4">
+                {maintenanceItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-4 rounded-2xl bg-[#F8FAFC] p-4 border border-slate-100"
+                  >
+                    <span className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#39A2BB]" />
+                    <span className="text-base font-semibold leading-7 text-[#26414C]">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Experiencia */}
+      <section id="experiencia" className="relative z-10 bg-white px-8 py-28 max-md:px-5 max-md:py-20">
+        <div className="mx-auto max-w-[1280px]">
+
+          {/* Cabecera de la Sección */}
+          <div className="max-w-[760px]">
+            <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
+              Por qué Elíptica
+            </p>
+            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-[#26414C] max-md:text-3xl">
+              Experiencia técnica aplicada a operación real.
+            </h2>
+          </div>
+
+          {/* Cuadrícula de Razones (Reasons) */}
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {reasons.map((reason) => (
+              <article
+                key={reason.title}
+                className="flex flex-col min-h-[220px] rounded-[24px] border border-slate-200/70 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#39A2BB]/30 hover:shadow-md"
+              >
+                {/* Título */}
+                <h3 className="text-[22px] font-black leading-[1.25] text-[#26414C]">
+                  {reason.title}
+                </h3>
+
+                {/* Descripción */}
+                <p className="mt-4 text-base leading-[1.75] text-slate-600">
+                  {reason.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* Reportes */}
+      <section id="reportes" className="relative z-10 bg-slate-100 px-8 py-28 max-md:px-5 max-md:py-20">
+        <div className="mx-auto grid max-w-[1280px] gap-12 rounded-[32px] bg-[#26414C] p-12 lg:grid-cols-[0.9fr_1.1fr] max-md:p-6 shadow-xl relative overflow-hidden">
+
+          {/* Sutil destello de fondo para dar profundidad estilo SaaS */}
+          <div className="absolute top-0 right-0 h-[300px] w-[300px] rounded-full bg-[#39A2BB]/10 blur-[120px] pointer-events-none" />
+
+          {/* Columna Izquierda: Mensaje Central */}
+          <div className="flex flex-col justify-center">
+            <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
+              Reportes y trazabilidad
+            </p>
+            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
+              Cada servicio debe dejar evidencia, historial y recomendaciones.
+            </h2>
+            <p className="mt-6 text-base leading-[1.75] text-slate-300">
+              Documentar el trabajo técnico ayuda a cobrar mejor, responder ante
+              auditorías, justificar repuestos, hacer seguimiento y tomar mejores
+              decisiones de mantenimiento.
+            </p>
+          </div>
+
+          {/* Columna Derecha: Tarjeta Simulando la App/Dashboard de Reportes */}
+          <div className="rounded-[24px] bg-white p-8 text-[#26414C] shadow-lg border border-slate-200/50">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <p className="text-sm font-black uppercase tracking-[0.22em] text-[#26414C]">
+                Ejemplo de reporte técnico
+              </p>
+              <span className="inline-flex items-center rounded-md bg-[#39A2BB]/10 px-2 py-1 text-xs font-medium text-[#39A2BB]">
+                Live Preview
+              </span>
+            </div>
+
+            <div className="mt-6 grid gap-3">
+              {[
+                { label: "Cliente", value: "Empresa / edificio / sede", type: "text" },
+                { label: "Sistema", value: "Control de acceso, CCTV, redes o incendio", type: "text" },
+                { label: "Actividad", value: "Preventivo, correctivo o asistencia técnica", type: "text" },
+                { label: "Evidencia", value: "Fotos antes / después y observaciones", type: "text" },
+                { label: "Estado final", value: "Operativo", type: "badge-success" },
+                { label: "Recomendación", value: "Acción sugerida para mejorar continuidad", type: "text" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="grid gap-2 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-[140px_1fr] border border-slate-100/80 items-center"
+                >
+                  <p className="text-sm font-bold text-[#26414C]">{item.label}</p>
+
+                  {item.type === "badge-success" ? (
+                    <div>
+                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
+                        {item.value}
+                      </span>
+                      <span className="text-xs text-slate-400 ml-2">/ requiere repuesto</span>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-slate-600 font-medium">{item.value}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Contacto */}
+      <section id="contacto" className="relative z-10 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
+        <div className="mx-auto max-w-[1040px] rounded-[32px] bg-[#39A2BB] p-12 text-center text-white shadow-xl max-md:p-8 relative overflow-hidden">
+
+          {/* Efecto de luz interno sutil para el CTA */}
+          <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+
+          <h2 className="relative z-10 text-[44px] font-black leading-[1.12] tracking-[-0.03em] max-md:text-3xl">
+            Hablemos de tus sistemas tecnológicos.
+          </h2>
+          <p className="relative z-10 mx-auto mt-5 max-w-[720px] text-lg leading-[1.75] text-white/90">
+            Cuéntanos qué necesitas mantener, revisar o mejorar. Te ayudamos a definir
+            un plan técnico claro y sostenible.
+          </p>
+
+          <div className="relative z-10 mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://wa.me/573001234567"
+              className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#26414C] px-8 text-[15px] font-bold text-white transition-all duration-300 hover:bg-[#1E3540] hover:scale-[1.02] shadow-md"
             >
-              Learning
-            </a>{" "}
-            center.
+              Hablar por WhatsApp
+            </a>
+            <a
+              href="mailto:info@eliptica.co"
+              className="inline-flex h-[52px] items-center justify-center rounded-full border-2 border-white px-8 text-[15px] font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#26414C] hover:scale-[1.02]"
+            >
+              Enviar correo
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-white/10 bg-[#26414C] px-8 py-10 text-white max-md:px-5">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          {/* Logo integrado al fondo oscuro */}
+          <div className="flex items-center">
+            <Image
+              src="/logo-eliptica.png"
+              alt="Elíptica Networks S.A.S."
+              width={150}
+              height={38}
+              className="h-9 w-auto object-contain brightness-0 invert"
+            />
+          </div>
+
+          <p className="max-w-xl text-sm leading-6 text-slate-300 md:text-right">
+            © 2026 Elíptica Networks S.A.S. Servicios técnicos para empresas en Colombia.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
