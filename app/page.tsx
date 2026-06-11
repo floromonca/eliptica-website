@@ -76,53 +76,73 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[84px] max-w-[1280px] items-center justify-between px-8 max-md:h-[72px] max-md:px-5">
           <a href="#" className="flex items-center">
-            {/* Removido el fill para evitar conflictos de posicionamiento */}
             <Image
               src="/logo-eliptica.png"
               alt="Elíptica Networks S.A.S."
               width={160}
               height={44}
-              className="h-11 w-auto max-md:h-9 object-contain"
+              className="h-11 w-auto object-contain max-md:h-9"
               priority
             />
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-700 md:flex">
-            <a href="#servicios" className="transition hover:text-[#39A2BB]">Servicios</a>
-            <a href="#mantenimiento" className="transition hover:text-[#39A2BB]">Mantenimiento</a>
-            <a href="#experiencia" className="transition hover:text-[#39A2BB]">Experiencia</a>
-            <a href="#reportes" className="transition hover:text-[#39A2BB]">Reportes</a>
-            <a href="#contacto" className="transition hover:text-[#39A2BB]">Contacto</a>
+          <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-700 lg:flex">
+            <a href="#servicios" className="transition hover:text-[#39A2BB]">
+              Servicios
+            </a>
+            <a href="#mantenimiento" className="transition hover:text-[#39A2BB]">
+              Mantenimiento
+            </a>
+            <a href="#experiencia" className="transition hover:text-[#39A2BB]">
+              Experiencia
+            </a>
+            <a href="#reportes" className="transition hover:text-[#39A2BB]">
+              Reportes
+            </a>
+            <a href="#contacto" className="transition hover:text-[#39A2BB]">
+              Contacto
+            </a>
           </nav>
 
           <div className="flex items-center gap-4">
             <a
               href="#contacto"
-              className="hidden h-11 items-center rounded-full bg-[#26414C] px-5 text-sm font-bold text-white transition hover:bg-[#307787] md:inline-flex"
+              className="hidden h-11 items-center rounded-full bg-[#26414C] px-5 text-sm font-bold text-white transition hover:bg-[#307787] lg:inline-flex"
             >
               Solicitar diagnóstico
             </a>
 
-            {/* Botón menú móvil */}
+            {/* Botón menú móvil/tablet */}
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#26414C] transition hover:border-[#39A2BB] hover:text-[#39A2BB] lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Abrir menú"
+              aria-expanded={mobileMenuOpen}
             >
-              <span className="text-xl">☰</span>
+              <span className="text-xl leading-none">{mobileMenuOpen ? "×" : "☰"}</span>
             </button>
           </div>
         </div>
 
-        {/* Menú Desplegable Móvil */}
+        {/* Menú Desplegable Móvil / Tablet */}
         {mobileMenuOpen && (
-          <div className="border-b border-slate-200 bg-white px-5 py-4 md:hidden">
-            <nav className="flex flex-col gap-4 text-sm font-semibold text-slate-700">
-              <a href="#servicios" onClick={() => setMobileMenuOpen(false)}>Servicios</a>
-              <a href="#mantenimiento" onClick={() => setMobileMenuOpen(false)}>Mantenimiento</a>
-              <a href="#experiencia" onClick={() => setMobileMenuOpen(false)}>Experiencia</a>
-              <a href="#reportes" onClick={() => setMobileMenuOpen(false)}>Reportes</a>
-              <a href="#contacto" onClick={() => setMobileMenuOpen(false)}>Contacto</a>
+          <div className="border-b border-slate-200 bg-white px-5 py-4 shadow-sm lg:hidden">
+            <nav className="mx-auto flex max-w-[1280px] flex-col gap-4 text-sm font-semibold text-slate-700">
+              <a href="#servicios" onClick={() => setMobileMenuOpen(false)}>
+                Servicios
+              </a>
+              <a href="#mantenimiento" onClick={() => setMobileMenuOpen(false)}>
+                Mantenimiento
+              </a>
+              <a href="#experiencia" onClick={() => setMobileMenuOpen(false)}>
+                Experiencia
+              </a>
+              <a href="#reportes" onClick={() => setMobileMenuOpen(false)}>
+                Reportes
+              </a>
+              <a href="#contacto" onClick={() => setMobileMenuOpen(false)}>
+                Contacto
+              </a>
             </nav>
           </div>
         )}
