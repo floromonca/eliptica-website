@@ -67,6 +67,46 @@ const reasons = [
   },
 ];
 
+
+function PreventiveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+      <path d="M12 3l7 3v5c0 4.5-2.9 7.7-7 9-4.1-1.3-7-4.5-7-9V6l7-3Z" />
+      <path d="m9.5 12 1.8 1.8 3.7-4" />
+    </svg>
+  );
+}
+
+function CorrectiveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.8-.6-.6-2.8 2.3-2.3Z" />
+    </svg>
+  );
+}
+
+function DiagnosticIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m20 20-3.5-3.5" />
+      <path d="M8.5 11h5" />
+      <path d="M11 8.5v5" />
+    </svg>
+  );
+}
+
+function ReportIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+      <path d="M8 3h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+      <path d="M16 3v5h5" />
+      <path d="M9 13h6" />
+      <path d="M9 17h4" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -377,41 +417,78 @@ export default function Home() {
         </div>
       </section>
       {/* Mantenimiento */}
-      <section id="mantenimiento" className="relative z-10 scroll-mt-24 bg-[#26414C] px-8 py-28 text-white max-md:px-5 max-md:py-20">
-        <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-2 items-center">
+      <section id="mantenimiento" className="relative z-10 scroll-mt-24 overflow-hidden bg-[#26414C] px-8 py-24 text-white max-md:px-5 max-md:py-16">
+        <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[#39A2BB]/15 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-[#E7BA49]/10 blur-[120px]" />
 
-          {/* Columna Izquierda: Textos */}
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="text-[13px] font-black uppercase tracking-[0.28em] text-[#39A2BB]">
               Mantenimiento para empresas
             </p>
-            <h2 className="mt-4 text-[44px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
+
+            <h2 className="mt-4 max-w-[620px] text-[40px] font-black leading-[1.12] tracking-[-0.03em] text-white max-md:text-3xl">
               Mantenimiento técnico para reducir fallas y proteger la continuidad operativa.
             </h2>
-            <p className="mt-6 text-lg leading-[1.75] text-slate-300">
-              Un buen contrato de mantenimiento no se limita a atender emergencias. Debe prevenir fallas, documentar cada intervención y entregar información útil para tomar mejores decisiones técnicas.
-            </p>
-          </div>
 
-          {/* Columna Derecha: Tarjeta con tu lista actual */}
-          <div className="rounded-[28px] bg-[#315564] p-4 shadow-xl">
-            <div className="rounded-[22px] bg-white p-8 max-md:p-6">
-              <ul className="space-y-4">
-                {maintenanceItems.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-4 rounded-2xl bg-[#F8FAFC] p-4 border border-slate-100"
-                  >
-                    <span className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#39A2BB]" />
-                    <span className="text-base font-semibold leading-7 text-[#26414C]">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <p className="mt-6 max-w-[540px] text-lg leading-[1.7] text-slate-300">
+              Para empresas que necesitan continuidad, control técnico y respuesta documentada.
+            </p>
+
+            <div className="mt-8 max-w-[500px] rounded-2xl border border-white/10 bg-white/8 p-5">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-[#39A2BB]">
+                Objetivo
+              </p>
+              <p className="mt-3 text-base font-semibold leading-7 text-white">
+                Reducir fallas recurrentes, mejorar el seguimiento y documentar cada intervención técnica.
+              </p>
             </div>
           </div>
 
+          <div className="rounded-[32px] bg-[#315564] p-4 shadow-2xl">
+            <div className="rounded-[24px] bg-white p-6 text-[#26414C] max-md:p-5">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { icon: <PreventiveIcon />, title: "Preventivo", detail: "Revisiones programadas para anticipar fallas y mantener los sistemas operativos." },
+                  { icon: <CorrectiveIcon />, title: "Correctivo", detail: "Atención de fallas, diagnóstico en sitio y recuperación del servicio." },
+                  { icon: <DiagnosticIcon />, title: "Diagnóstico", detail: "Evaluación técnica para identificar causa, riesgo y acciones recomendadas." },
+                  { icon: <ReportIcon />, title: "Reporte", detail: "Evidencia, observaciones y cierre técnico documentado para el cliente." },
+                ].map(({ icon, title, detail }) => (
+                  <div
+                    key={title}
+                    className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#39A2BB]/10 text-[#39A2BB]">
+                        {icon}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-black text-[#26414C]">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm font-medium text-slate-500">
+                      {detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-[#39A2BB]/25 bg-[#39A2BB]/10 p-5">
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-[#307787]">
+                  Flujo de atención
+                </p>
+
+                <div className="mt-4 grid gap-3 text-center text-sm font-black text-[#26414C] sm:grid-cols-4">
+                  {["Detectar", "Atender", "Documentar", "Recomendar"].map((step) => (
+                    <div key={step} className="rounded-xl bg-white px-3 py-3 shadow-sm">
+                      {step}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
