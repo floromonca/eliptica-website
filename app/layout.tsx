@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.eliptica.co"),
   title: "Elíptica Networks S.A.S. | Servicios técnicos para empresas",
   description:
     "Mantenimiento e integración de sistemas tecnológicos para empresas en Colombia: control de acceso, CCTV, redes, soporte TI, detección de incendios y reportes técnicos.",
