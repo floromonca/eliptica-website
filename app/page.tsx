@@ -501,7 +501,7 @@ export default function Home() {
 
           <div className="relative z-10 mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <a
-              href="https://wa.me/573001234567"
+              href="https://wa.me/15198573480"
               className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#26414C] px-8 text-[15px] font-bold text-white transition-all duration-300 hover:bg-[#1E3540] hover:scale-[1.02] shadow-md"
             >
               Hablar por WhatsApp
