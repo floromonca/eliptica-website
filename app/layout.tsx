@@ -16,6 +16,17 @@ export const metadata = {
   title: "Elíptica Networks S.A.S. | Servicios técnicos para empresas",
   description:
     "Mantenimiento e integración de sistemas tecnológicos para empresas en Colombia: control de acceso, CCTV, redes, soporte TI, detección de incendios y reportes técnicos.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    title: "Elíptica Networks S.A.S. | Servicios técnicos para empresas",
+    description:
+      "Mantenimiento e integración de sistemas tecnológicos para empresas en Colombia.",
+    images: ["/og-image.png"],
+    type: "website",
+  },
 };
 
 export default function RootLayout({
