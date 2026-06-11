@@ -394,7 +394,7 @@ export default function Home() {
             ].map((service) => (
               <article
                 key={service.number}
-                className="flex flex-col min-h-[240px] rounded-[24px] border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#39A2BB]/40 hover:shadow-md"
+                className="flex flex-col min-h-[240px] rounded-[24px] border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#39A2BB]/40 hover:shadow-md max-md:min-h-0 max-md:p-6"
               >
                 {/* Número indicador */}
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#39A2BB]/10 text-xs font-black text-[#39A2BB]">
