@@ -414,6 +414,40 @@ export default function Home() {
             ))}
           </div>
 
+          {/* Servicio destacado con imagen */}
+          <div className="mt-10 overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-sm">
+            <div className="grid items-stretch lg:grid-cols-[0.95fr_1.05fr]">
+              <div className="relative min-h-[320px] overflow-hidden bg-slate-900 max-md:min-h-[240px]">
+                <img
+                  src="/tecnico-contra-incendios-eliptica.png"
+                  alt="Técnico de Elíptica inspeccionando un sistema contra incendios"
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#26414C]/45 via-transparent to-transparent" />
+              </div>
+
+              <div className="flex flex-col justify-center p-8 lg:p-10">
+                <p className="text-[12px] font-black uppercase tracking-[0.24em] text-[#39A2BB]">
+                  Servicio destacado
+                </p>
+                <h3 className="mt-3 max-w-[560px] text-3xl font-black leading-tight tracking-[-0.03em] text-[#26414C] max-md:text-2xl">
+                  Inspección y mantenimiento de sistemas contra incendios.
+                </h3>
+                <p className="mt-4 max-w-[560px] text-base leading-[1.7] text-slate-600">
+                  Revisión técnica de paneles, válvulas, señales, componentes de detección y sistemas de protección para mantener continuidad, seguridad y trazabilidad del servicio.
+                </p>
+
+                <div className="mt-6 grid gap-3 text-sm font-bold text-[#26414C] sm:grid-cols-2">
+                  {["Detección", "Extinción", "Pruebas técnicas", "Reporte documentado"].map((item) => (
+                    <div key={item} className="rounded-xl border border-slate-100 bg-[#F8FAFC] px-4 py-3">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
       {/* Mantenimiento */}
