@@ -266,7 +266,7 @@ export default function Home() {
       </section>
 
       {/* Sección de Servicios */}
-      <section id="servicios" className="relative z-10 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="servicios" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
         <div className="mx-auto max-w-[1280px]">
 
           {/* Cabecera de la Sección */}
@@ -342,7 +342,7 @@ export default function Home() {
         </div>
       </section>
       {/* Mantenimiento */}
-      <section id="mantenimiento" className="relative z-10 bg-[#26414C] px-8 py-28 text-white max-md:px-5 max-md:py-20">
+      <section id="mantenimiento" className="relative z-10 scroll-mt-24 bg-[#26414C] px-8 py-28 text-white max-md:px-5 max-md:py-20">
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-2 items-center">
 
           {/* Columna Izquierda: Textos */}
@@ -382,7 +382,7 @@ export default function Home() {
       </section>
 
       {/* Experiencia */}
-      <section id="experiencia" className="relative z-10 bg-white px-8 py-28 max-md:px-5 max-md:py-20">
+      <section id="experiencia" className="relative z-10 scroll-mt-24 bg-white px-8 py-28 max-md:px-5 max-md:py-20">
         <div className="mx-auto max-w-[1280px]">
 
           {/* Cabecera de la Sección */}
@@ -419,7 +419,7 @@ export default function Home() {
       </section>
 
       {/* Reportes */}
-      <section id="reportes" className="relative z-10 bg-slate-100 px-8 py-28 max-md:px-5 max-md:py-20">
+      <section id="reportes" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 py-28 max-md:px-5 max-md:py-20">
         <div className="mx-auto grid max-w-[1280px] gap-12 rounded-[32px] bg-[#26414C] p-12 lg:grid-cols-[0.9fr_1.1fr] max-md:p-6 shadow-xl relative overflow-hidden">
 
           {/* Sutil destello de fondo para dar profundidad estilo SaaS */}
@@ -485,7 +485,7 @@ export default function Home() {
       </section>
 
       {/* Contacto */}
-      <section id="contacto" className="relative z-10 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
+      <section id="contacto" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
         <div className="mx-auto max-w-[1040px] rounded-[32px] bg-[#39A2BB] p-12 text-center text-white shadow-xl max-md:p-8 relative overflow-hidden">
 
           {/* Efecto de luz interno sutil para el CTA */}
