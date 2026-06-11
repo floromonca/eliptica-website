@@ -603,21 +603,41 @@ export default function Home() {
                 {/* Bloques de fotos (Antes / Durante / Después) */}
                 <div className="mt-6 grid gap-3 sm:grid-cols-3">
                   {[
-                    ["Antes", "Condición inicial"],
-                    ["Durante", "Intervención"],
-                    ["Después", "Validación final"],
-                  ].map(([label, detail]) => (
-                    <div key={label} className="rounded-xl border border-slate-100 bg-white p-3 shadow-sm transition hover:border-[#39A2BB]/30">
-                      <div className="flex h-24 items-center justify-center rounded-lg bg-slate-900 relative group overflow-hidden">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#39A2BB]">
-                          <ReportIcon />
-                        </div>
-                        <span className="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-black/40 text-white/90 px-1.5 py-0.5 rounded uppercase tracking-wider">
+                    {
+                      label: "Antes",
+                      detail: "Condición inicial",
+                      image: "/evidencia-antes.png",
+                      alt: "Evidencia técnica antes del servicio",
+                    },
+                    {
+                      label: "Durante",
+                      detail: "Intervención",
+                      image: "/evidencia-durante.png",
+                      alt: "Evidencia técnica durante la intervención",
+                    },
+                    {
+                      label: "Después",
+                      detail: "Validación final",
+                      image: "/evidencia-despues.png",
+                      alt: "Evidencia técnica después del servicio",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-xl border border-slate-100 bg-white p-3 shadow-sm transition hover:border-[#39A2BB]/30"
+                    >
+                      <div className="relative h-24 overflow-hidden rounded-lg bg-slate-900">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          className="h-full w-full object-cover transition duration-300 hover:scale-105"
+                        />
+                        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/90">
                           foto
                         </span>
                       </div>
-                      <p className="mt-3 text-sm font-black text-[#26414C]">{label}</p>
-                      <p className="text-[11px] font-semibold text-slate-400">{detail}</p>
+                      <p className="mt-3 text-sm font-black text-[#26414C]">{item.label}</p>
+                      <p className="text-[11px] font-semibold text-slate-400">{item.detail}</p>
                     </div>
                   ))}
                 </div>
