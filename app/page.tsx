@@ -113,7 +113,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B] scroll-smooth">
       {/* Header */}
-      <header className="z-50 border-b border-slate-200 bg-white/95 backdrop-blur lg:sticky lg:top-0">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[84px] max-w-[1280px] items-center justify-between px-8 max-md:h-[72px] max-md:px-5">
           <a href="#" className="flex items-center">
             <Image
@@ -341,7 +341,7 @@ export default function Home() {
       </section>
 
       {/* Sección de Servicios */}
-      <section id="servicios" className="relative z-10 scroll-mt-8 lg:scroll-mt-36 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="servicios" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 bg-slate-100 px-8 py-24 max-md:px-5 max-md:py-16">
         <div className="mx-auto max-w-[1280px]">
 
           {/* Cabecera de la Sección */}
@@ -417,7 +417,7 @@ export default function Home() {
         </div>
       </section>
       {/* Mantenimiento */}
-      <section id="mantenimiento" className="relative z-10 scroll-mt-8 lg:scroll-mt-36 overflow-hidden bg-[#26414C] px-8 py-32 text-white max-md:px-5 max-md:py-20">
+      <section id="mantenimiento" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 overflow-hidden bg-[#26414C] px-8 py-32 text-white max-md:px-5 max-md:py-20">
         <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[#39A2BB]/15 blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-[#E7BA49]/10 blur-[120px]" />
 
@@ -498,7 +498,7 @@ export default function Home() {
       </section>
 
       {/* Experiencia */}
-      <section id="experiencia" className="relative z-10 scroll-mt-8 lg:scroll-mt-36 bg-white px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="experiencia" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 bg-white px-8 py-24 max-md:px-5 max-md:py-16">
         <div className="mx-auto grid max-w-[1280px] items-center gap-16 lg:grid-cols-[0.85fr_1.15fr]">
 
           {/* Columna Izquierda: Mensaje Principal */}
@@ -561,7 +561,7 @@ export default function Home() {
       </section>
 
       {/* Reportes y Trazabilidad */}
-      <section id="reportes" className="relative z-10 scroll-mt-8 lg:scroll-mt-36 overflow-hidden border-y border-slate-100 bg-[#F8FAFC] px-8 py-24 max-md:px-5 max-md:py-16">
+      <section id="reportes" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 overflow-hidden border-y border-slate-100 bg-[#F8FAFC] px-8 py-24 max-md:px-5 max-md:py-16">
 
         {/* Luces ambientales sutiles en el fondo general */}
         <div className="pointer-events-none absolute left-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#39A2BB]/5 blur-[140px]" />
@@ -706,7 +706,7 @@ export default function Home() {
       </section>
 
       {/* Contacto */}
-      <section id="contacto" className="relative z-10 scroll-mt-8 lg:scroll-mt-36 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
+      <section id="contacto" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
         <div className="mx-auto max-w-[1040px] rounded-[32px] bg-[#39A2BB] p-12 text-center text-white shadow-xl max-md:p-8 relative overflow-hidden">
 
           {/* Efecto de luz interno sutil para el CTA */}
