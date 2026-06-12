@@ -115,7 +115,7 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[84px] max-w-[1280px] items-center justify-between px-8 max-md:h-[72px] max-md:px-5">
-          <a href="#" className="flex items-center">
+          <a href="#" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
             <Image
               src="/logo-eliptica.png"
               alt="Elíptica Networks S.A.S."
@@ -127,21 +127,11 @@ export default function Home() {
           </a>
 
           <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-700 lg:flex">
-            <a href="#servicios" className="transition hover:text-[#39A2BB]">
-              Servicios
-            </a>
-            <a href="#mantenimiento" className="transition hover:text-[#39A2BB]">
-              Mantenimiento
-            </a>
-            <a href="#experiencia" className="transition hover:text-[#39A2BB]">
-              Experiencia
-            </a>
-            <a href="#reportes" className="transition hover:text-[#39A2BB]">
-              Reportes
-            </a>
-            <a href="#contacto" className="transition hover:text-[#39A2BB]">
-              Contacto
-            </a>
+            <a href="#servicios" className="transition hover:text-[#39A2BB]">Servicios</a>
+            <a href="#mantenimiento" className="transition hover:text-[#39A2BB]">Mantenimiento</a>
+            <a href="#experiencia" className="transition hover:text-[#39A2BB]">Experiencia</a>
+            <a href="#reportes" className="transition hover:text-[#39A2BB]">Reportes</a>
+            <a href="#contacto" className="transition hover:text-[#39A2BB]">Contacto</a>
           </nav>
 
           <div className="flex items-center gap-4">
@@ -152,35 +142,36 @@ export default function Home() {
               Solicitar diagnóstico
             </a>
 
-            {/* Botón menú móvil/tablet */}
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#26414C] transition hover:border-[#39A2BB] hover:text-[#39A2BB] lg:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Abrir menú"
+              type="button"
+              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-[#26414C] shadow-sm lg:hidden"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={mobileMenuOpen}
             >
-              <span className="text-xl leading-none">{mobileMenuOpen ? "×" : "☰"}</span>
+              <span className="text-2xl leading-none">
+                {mobileMenuOpen ? "×" : "☰"}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Menú Desplegable Móvil / Tablet */}
         {mobileMenuOpen && (
-          <div className="border-b border-slate-200 bg-white px-5 py-4 shadow-sm lg:hidden">
-            <nav className="mx-auto flex max-w-[1280px] flex-col gap-4 text-sm font-semibold text-slate-700">
-              <a href="#servicios" onClick={() => setMobileMenuOpen(false)}>
+          <div className="absolute left-0 right-0 top-full z-50 border-b border-slate-200 bg-white px-5 py-5 shadow-xl lg:hidden">
+            <nav className="mx-auto flex max-w-[1280px] flex-col gap-3 text-base font-bold text-[#26414C]">
+              <a href="#servicios" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-slate-50 px-4 py-3">
                 Servicios
               </a>
-              <a href="#mantenimiento" onClick={() => setMobileMenuOpen(false)}>
+              <a href="#mantenimiento" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-slate-50 px-4 py-3">
                 Mantenimiento
               </a>
-              <a href="#experiencia" onClick={() => setMobileMenuOpen(false)}>
+              <a href="#experiencia" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-slate-50 px-4 py-3">
                 Experiencia
               </a>
-              <a href="#reportes" onClick={() => setMobileMenuOpen(false)}>
+              <a href="#reportes" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-slate-50 px-4 py-3">
                 Reportes
               </a>
-              <a href="#contacto" onClick={() => setMobileMenuOpen(false)}>
+              <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-[#39A2BB] px-4 py-3 text-white">
                 Contacto
               </a>
             </nav>
@@ -760,33 +751,96 @@ export default function Home() {
       </section>
 
       {/* Contacto */}
-      <section id="contacto" className="relative z-10 scroll-mt-28 lg:scroll-mt-36 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
-        <div className="mx-auto max-w-[1040px] rounded-[32px] bg-[#39A2BB] p-12 text-center text-white shadow-xl max-md:p-8 relative overflow-hidden">
+      <section id="contacto" className="relative z-10 scroll-mt-24 bg-slate-100 px-8 pb-28 pt-12 max-md:px-5 max-md:pb-20 max-md:pt-6">
+        <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[36px] bg-white shadow-xl ring-1 ring-slate-200">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
 
-          {/* Efecto de luz interno sutil para el CTA */}
-          <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+            {/* Mensaje principal */}
+            <div className="relative overflow-hidden bg-[#39A2BB] px-10 py-10 text-white md:px-12 md:py-12 max-md:p-8">
+              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/15 blur-3xl" />
+              <div className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 rounded-full bg-[#26414C]/20 blur-3xl" />
 
-          <h2 className="relative z-10 text-[44px] font-black leading-[1.12] tracking-[-0.03em] max-md:text-3xl">
-            Hablemos de tus sistemas tecnológicos.
-          </h2>
-          <p className="relative z-10 mx-auto mt-5 max-w-[720px] text-lg leading-[1.75] text-white/90">
-            Cuéntanos qué necesitas mantener, revisar o mejorar. Te ayudamos a definir
-            un plan técnico claro y sostenible.
-          </p>
+              <div className="relative z-10 max-w-[560px]">
+                <p className="text-[12px] font-black uppercase tracking-[0.24em] text-white/80">
+                  Contacto técnico
+                </p>
 
-          <div className="relative z-10 mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href="https://wa.me/15198573480"
-              className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#26414C] px-8 text-[15px] font-bold text-white transition-all duration-300 hover:bg-[#1E3540] hover:scale-[1.02] shadow-md"
-            >
-              Hablar por WhatsApp
-            </a>
-            <a
-              href="mailto:info@eliptica.co"
-              className="inline-flex h-[52px] items-center justify-center rounded-full border-2 border-white px-8 text-[15px] font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#26414C] hover:scale-[1.02]"
-            >
-              Enviar correo
-            </a>
+                <h2 className="mt-4 text-[44px] font-black leading-[1.08] tracking-[-0.03em] max-md:text-3xl">
+                  Hablemos de tus sistemas tecnológicos.
+                </h2>
+
+                <p className="mt-5 max-w-[520px] text-lg leading-[1.75] text-white/90">
+                  Cuéntanos qué necesitas mantener, revisar o mejorar. Te ayudamos a definir un plan técnico claro, documentado y sostenible.
+                </p>
+
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                  <a
+                    href="https://wa.me/15198573480"
+                    className="inline-flex h-[54px] items-center justify-center rounded-full bg-[#26414C] px-8 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-[#1E3540]"
+                  >
+                    Hablar por WhatsApp
+                  </a>
+                  <a
+                    href="mailto:info@eliptica.co"
+                    className="inline-flex h-[54px] items-center justify-center rounded-full border-2 border-white px-8 text-[15px] font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:text-[#26414C]"
+                  >
+                    Enviar correo
+                  </a>
+                </div>
+
+                <div className="mt-10 rounded-2xl border border-white/20 bg-white/10 px-5 py-4">
+                  <p className="text-sm font-semibold leading-relaxed text-white/85">
+                    Diagnóstico claro · Mantenimiento preventivo · Soporte documentado
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Datos de contacto */}
+            <div className="bg-white p-10 max-md:p-8">
+              <p className="text-[12px] font-black uppercase tracking-[0.24em] text-[#39A2BB]">
+                Información de contacto
+              </p>
+
+              <div className="mt-6 space-y-4">
+                {[
+                  {
+                    title: "WhatsApp",
+                    detail: "Respuesta para diagnóstico, mantenimiento y soporte técnico.",
+                    value: "Solicitar diagnóstico técnico",
+                  },
+                  {
+                    title: "Correo",
+                    detail: "Escríbenos para solicitudes, cotizaciones o seguimiento técnico.",
+                    value: "info@eliptica.co",
+                  },
+                  {
+                    title: "Dirección",
+                    detail: "Carrera 82 No. 77-32 Piso 1",
+                    value: "Bogotá, Colombia",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-slate-100 bg-[#F8FAFC] p-5"
+                  >
+                    <p className="text-sm font-black text-[#26414C]">{item.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-500">{item.detail}</p>
+                    <p className="mt-3 text-sm font-black text-[#39A2BB]">{item.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-[#39A2BB]/20 bg-[#39A2BB]/5 p-5">
+                <p className="text-sm font-black text-[#26414C]">
+                  Atención enfocada en continuidad operativa
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Revisamos la necesidad, identificamos el sistema crítico y proponemos una ruta de atención clara.
+                </p>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
